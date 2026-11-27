@@ -156,10 +156,15 @@ textarea{width:100%;min-height:120px;font:15px Manrope;border:1px solid var(--li
 .supers{display:flex;flex-wrap:wrap;gap:8px}
 .supers span{padding:8px 14px;border-radius:999px;background:var(--tint);color:var(--ink);font-weight:600;font-size:15px}
 .tcard h3{font-family:Unbounded,Manrope,sans-serif}
-.cham{display:block;width:min(380px,92vw);height:auto;margin:6px auto}
-.cham-rest{width:min(300px,78vw)}
+.chi{display:block;height:auto;margin:0 auto;max-width:100%}
+.introfig{position:relative;width:min(400px,94vw);margin:4px auto 0}
+.hexintro{display:block;width:66%;height:auto;margin-left:4%}
+.peek{position:absolute;right:-2%;bottom:6%;width:46%}
+.brk{width:min(260px,66vw);margin-bottom:6px}
+.fin{width:min(300px,76vw);margin:-6px auto 4px}
 .next{border:2px solid var(--acc);margin-bottom:14px}
-.next .cham{width:min(260px,70vw);margin:-4px auto 6px}
+.nx{width:min(220px,60vw);margin:0 auto 6px}
+.shr{width:min(170px,48vw);margin:0 auto 8px}
 .tdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 @media(min-width:700px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.ans,.seg i b,.dir .chev{transition:none}}
@@ -170,69 +175,7 @@ textarea{width:100%;min-height:120px;font:15px Manrope;border:1px solid var(--li
 <p class="sr" aria-live="polite" id="live"></p>
 <script>
 {
-/* ================= ХАМЕЛЕОН (оригінальний персонаж, inline SVG) ================= */
-const CH={g:'#3FB56B',gd:'#2A8C50',gl:'#7FD69A',h:'#5B4FD6',hd:'#4237B5',y:'#F2B33D',ink:'#1D1B3F',w:'#FFFFFF'};
-function chEye(x,y,r,lx,ly){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${CH.g}" stroke="${CH.gd}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="${CH.w}"/><circle cx="${x+lx*r*.28}" cy="${y+ly*r*.28}" r="${r*.3}" fill="${CH.ink}"/><circle cx="${x+lx*r*.28-r*.1}" cy="${y+ly*r*.28-r*.12}" r="${r*.09}" fill="${CH.w}"/>`}
-function chHead(x,y,s,e1,e2){/* head facing right, two turret eyes looking in different directions */
- return `<g transform="translate(${x} ${y}) scale(${s})">
- <path d="M-58 10 C-62 -40 -20 -70 18 -62 C52 -55 74 -30 78 0 C82 26 60 44 26 46 C-10 48 -54 44 -58 10Z" fill="${CH.g}" stroke="${CH.gd}" stroke-width="4"/>
- <path d="M-50 -18 C-40 -58 -6 -78 20 -70 L6 -52 C-14 -50 -34 -36 -50 -18Z" fill="${CH.gl}" opacity=".8"/>
- <path d="M-30 -60 L-22 -76 L-12 -62 L-2 -78 L8 -64 L18 -78 L24 -62" fill="none" stroke="${CH.gd}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
- <path d="M30 22 C44 30 60 26 70 14" fill="none" stroke="${CH.gd}" stroke-width="4" stroke-linecap="round"/>
- <circle cx="-30" cy="18" r="7" fill="#F28CB1" opacity=".55"/>
- ${chEye(-4,-14,26,e1[0],e1[1])}${chEye(44,-20,24,e2[0],e2[1])}
- </g>`}
-function chHoodie(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
- <path d="M-70 0 C-74 -40 -40 -62 0 -62 C40 -62 74 -40 70 0 L76 92 C76 104 66 112 54 112 L-54 112 C-66 112 -76 104 -76 92Z" fill="${CH.h}" stroke="${CH.hd}" stroke-width="4"/>
- <path d="M-34 40 L34 40 L28 76 L-28 76Z" fill="${CH.hd}" opacity=".5"/>
- <path d="M-12 -40 L-16 6 M12 -40 L16 6" stroke="${CH.y}" stroke-width="5" stroke-linecap="round"/><circle cx="-16" cy="10" r="5" fill="${CH.y}"/><circle cx="16" cy="10" r="5" fill="${CH.y}"/>
- </g>`}
-function chHood(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-86 20 C-92 -50 -40 -92 10 -90 C64 -88 100 -50 96 20 C94 50 70 64 40 66 L-50 66 C-74 62 -86 46 -86 20Z" fill="${CH.h}" stroke="${CH.hd}" stroke-width="4"/></g>`}
-function chHand(x,y,s,rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><ellipse cx="0" cy="0" rx="16" ry="13" fill="${CH.g}" stroke="${CH.gd}" stroke-width="4"/><path d="M-10 -8 L-16 -20 M0 -11 L2 -24 M10 -8 L18 -18" stroke="${CH.gd}" stroke-width="5" stroke-linecap="round"/></g>`}
-function chTail(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C40 10 70 40 66 74 C62 104 30 112 16 94 C4 78 18 60 34 66 C44 70 44 82 36 84" fill="none" stroke="${CH.g}" stroke-width="18" stroke-linecap="round"/><path d="M0 0 C40 10 70 40 66 74 C62 104 30 112 16 94 C4 78 18 60 34 66 C44 70 44 82 36 84" fill="none" stroke="${CH.gd}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></g>`}
-const HEXC=['#E39B2E','#3B78E4','#D2448C','#18A08B','#EA6436','#7957D4'];
-function hexDeco(cx,cy,R,vals){const P=[0,1,2,3,4,5].map(i=>[cx+Math.cos(-Math.PI/2+i*Math.PI/3)*R,cy+Math.sin(-Math.PI/2+i*Math.PI/3)*R]);
- let s=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>`;
- const V=P.map((p,i)=>[cx+(p[0]-cx)*vals[i],cy+(p[1]-cy)*vals[i]]);
- for(let i=0;i<6;i++){const j=(i+1)%6;s+=`<polygon points="${cx},${cy} ${V[i].join(',')} ${V[j].join(',')}" fill="${HEXC[i]}" opacity=".85"/>`}
- P.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${HEXC[i]}"/>`);return s}
-/* 1. Старт: визирає з-за шестикутника, очі дивляться на різні вершини */
-function chamStart(){return `<svg viewBox="0 0 420 320" class="cham cham-start" role="img" aria-label="Хамелеон визирає з-за шестикутника інтересів">
- ${chTail(350,236,.7)}
- ${chHoodie(310,206,.85)}
- ${chHood(312,132,.95)}
- ${chHead(312,128,.95,[-.8,-.6],[.9,-.5])}
- ${hexDeco(160,170,140,[.8,.6,.9,.55,.7,.65])}
- ${chHand(290,196,1,-10)}
- </svg>`}
-/* 2. Перепочинок: сидить, рюкзак поруч, роздивляється результат через лупу */
-function chamRest(){return `<svg viewBox="0 0 420 300" class="cham cham-rest" role="img" aria-label="Хамелеон відпочиває з рюкзаком і лупою">
- <ellipse cx="210" cy="286" rx="170" ry="10" fill="var(--line)"/>
- <g transform="translate(70 196)"><rect x="0" y="0" width="86" height="90" rx="22" fill="${CH.y}" stroke="#C98A1E" stroke-width="4"/><rect x="14" y="40" width="58" height="34" rx="10" fill="#C98A1E" opacity=".5"/><path d="M18 2 C18 -24 68 -24 68 2" fill="none" stroke="#C98A1E" stroke-width="7"/></g>
- ${chTail(290,236,.6)}
- ${chHoodie(230,190,.8)}
- ${chHood(232,124,.85)}
- ${chHead(232,120,.85,[.8,.6],[.9,.4])}
- <g transform="translate(368 200)"><polygon points="0,-40 35,-20 35,20 0,40 -35,20 -35,-20" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><polygon points="0,0 0,-28 26,-14" fill="#3B78E4"/><polygon points="0,0 26,-14 24,14" fill="#D2448C"/><polygon points="0,0 24,14 0,22" fill="#18A08B"/><polygon points="0,0 0,22 -18,10" fill="#EA6436"/><polygon points="0,0 -18,10 -22,-12" fill="#7957D4"/><polygon points="0,0 -22,-12 0,-28" fill="#E39B2E"/></g>
- <g transform="translate(350 196) rotate(35)"><circle cx="0" cy="0" r="30" fill="rgba(255,255,255,.35)" stroke="${CH.ink}" stroke-width="7"/><rect x="-6" y="30" width="12" height="44" rx="6" fill="${CH.ink}"/></g>
- ${chHand(304,250,.9,10)}
- </svg>`}
-/* 3. Звіт: розгортає карту з маршрутами, на одному — відбиток лапки */
-function chamMap(){return `<svg viewBox="0 0 420 300" class="cham cham-map" role="img" aria-label="Хамелеон розгортає карту з маршрутами">
- ${chTail(350,226,.6)}
- ${chHoodie(320,196,.78)}
- ${chHood(324,128,.82)}
- ${chHead(324,124,.82,[-.8,.5],[-.6,.7])}
- <g transform="translate(40 150) rotate(-4)"><path d="M0 0 L80 -14 L160 0 L240 -14 L240 116 L160 130 L80 116 L0 130Z" fill="#FFF8E8" stroke="#D9C9A3" stroke-width="3"/><path d="M80 -14 L80 116 M160 0 L160 130" stroke="#D9C9A3" stroke-width="2"/>
- <path d="M24 100 C60 60 90 90 130 50 C160 20 190 40 220 14" fill="none" stroke="#5B4FD6" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>
- <path d="M24 100 C70 110 120 112 210 96" fill="none" stroke="#18A08B" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>
- <path d="M24 100 C40 60 40 30 70 18" fill="none" stroke="#EA6436" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round"/>
- <circle cx="24" cy="100" r="9" fill="${CH.ink}"/>
- <g transform="translate(220 14)" fill="${CH.g}"><ellipse cx="0" cy="4" rx="10" ry="8"/><circle cx="-9" cy="-8" r="4"/><circle cx="0" cy="-11" r="4"/><circle cx="9" cy="-8" r="4"/></g>
- <circle cx="210" cy="96" r="7" fill="#18A08B"/><circle cx="70" cy="18" r="7" fill="#EA6436"/></g>
- ${chHand(282,170,.9,-30)}
- </svg>`}
-
+const IMG=(n,c)=>`<img class="chi ${c||''}" src="img/${n}.webp" alt="" decoding="async">`;
 /* ================= ДАНІ (оригінальні пункти) =================
    Усі пункти оригінальні, написані для цього тесту на основі моделей:
    Голланд (RIASEC), робочі цінності O*NET, Велика п'ятірка, кар'єрна адаптивність Савікаса, труднощі вибору Ґаті.
@@ -694,12 +637,12 @@ function qScreen(f){const b=BLOCKS[f.bi],cur=val(f.bi,f.i);
  return `${topBar(f)}<div class="qwrap fade"><div class="qtext"><p class="hint">${b.hint}</p><h2 id="qh">${b.text(f.i)}</h2></div><div class="answers scale5" role="radiogroup" aria-labelledby="qh">${b.labels.map((l,j)=>{const v=j+b.base;return `<button class="ans" role="radio" aria-checked="${cur===v}" data-v="${v}"><span class="dot"></span>${l}<span class="lvl" aria-hidden="true">${[0,1,2,3,4].map(x=>`<i class="${x<=j?'f':''}"></i>`).join('')}</span></button>`}).join('')}</div>${foot(f,cur)}</div>`}
 function foot(f,cur){return `<div class="foot"><button class="link" data-act="back">Назад</button>${cur!==null&&cur!==undefined?'<button class="link" data-act="next" style="color:var(--acc);font-weight:700">Далі</button>':'<span class="note">Обери відповідь</span>'}</div>`}
 function blkScreen(f){const b=BLOCKS[f.bi];const mid=f.bi===2;
- return `${topBar({bi:f.bi,t:'blk'})}<div class="blk fade"><p class="num">Блок ${f.bi} з 6 · ${b.len} питань · близько ${b.min} хв</p>${mid?chamRest()+'<h1>Найдовший блок позаду</h1><p>Відповіді збережено. Можна відпочити й повернутися пізніше — тест продовжиться з цього місця.</p>':''}<h2>${b.n}</h2><p>${b.d}</p>
+ return `${topBar({bi:f.bi,t:'blk'})}<div class="blk fade"><p class="num">Блок ${f.bi} з 6 · ${b.len} питань · близько ${b.min} хв</p>${mid?IMG('break','brk')+'<h1>Найдовший блок позаду</h1><p>Відповіді збережено. Можна відпочити й повернутися пізніше — тест продовжиться з цього місця.</p>':''}<h2>${b.n}</h2><p>${b.d}</p>
  ${mid?'<p class="lbl" style="margin-top:18px">Твій перший зріз інтересів</p>'+hexSVG(riNow(),4,{cls:'hexbig'})+'<p class="note" style="text-align:center;margin:0 auto">Повний розбір буде у звіті.</p>':''}
  <div class="done" aria-hidden="true">${BLOCKS.slice(1).map((B,j)=>`<i class="${j+1<f.bi?'y':''}"></i>`).join('')}</div></div>
  <div class="stack"><button class="btn" data-act="next">${S[b.g].some(x=>x!==null)?'Продовжити блок':'Почати блок'}</button></div>`}
 function introScreen(){const started=answered()>0;
- return `<div class="hero fade"><h1>Куди вступати?</h1><p class="lead">Тест, який допоможе зрозуміти, які професії тобі пасують і що для цього вивчати.</p>${chamStart()}
+ return `<div class="hero fade"><h1>Куди вступати?</h1><p class="lead">Тест, який допоможе зрозуміти, які професії тобі пасують і що для цього вивчати.</p><div class="introfig">${hexSVG({R:3,I:2.4,A:3.4,S:2.2,E:2.9,C:2.6},4,{cls:'hexintro',labels:false})}${IMG('start','peek')}</div>
  <div class="facts"><span class="chip">${TOTALQ} коротких питань</span><span class="chip">30–40 хвилин</span><span class="chip">Докладний звіт</span></div>
  <p>Відповідай чесно — правильних відповідей немає. Можна робити перерви: прогрес зберігається на цьому пристрої, і ти продовжиш з того ж місця.</p></div>
  <div class="stack">${started?`<button class="btn" data-act="resume">Продовжити · ${Math.round(answered()/TOTALQ*100)}%</button><button class="btn sec" data-act="reset">Почати спочатку</button>`:'<button class="btn" data-act="next">Почати</button>'}</div>`}
@@ -733,8 +676,8 @@ function report(){R=score();const {ri,cls,top,bf,ad,df,va,ab}=R;
  const riRows=`<div class="bars">${RI.map(k=>`<div class="row"><span><i class="tdot" style="background:${TC[k]}"></i>${RN[k]}</span><em>${ri[k].toFixed(1)} з 4</em><span class="tr"><b style="width:${clamp(ri[k]/4*100,3,100)}%;background:${TC[k]}"></b></span><p>${(ri[k]>=3?'Справді цікаво: ':ri[k]>=2?'Помірний інтерес: ':'Поки не твоє: ')+RD[k]}.</p></div>`).join('')}</div>`;
  const typeCard=k=>`<div class="panel tcard" style="border-top:4px solid ${TC[k]}"><h3><i class="tdot" style="background:${TC[k]}"></i>${RN[k]} тип · ${ri[k].toFixed(1)} з 4</h3><p>${TYX[k].who}</p><p class="lbl">Сильні сторони</p><ul class="ticks">${TYX[k].str.map(s=>`<li>${s}</li>`).join('')}</ul><p class="lbl">На що зважати</p><p>${TYX[k].watch}</p><p class="lbl">Як розвивати вже зараз</p><ul class="ticks">${TYX[k].dev.map(s=>`<li>${s}</li>`).join('')}</ul></div>`;
  let h=`<header class="bar" style="padding-bottom:0"><div class="barrow"><button class="iconbtn" data-act="back" aria-label="Назад до питань">${ICON.back}</button><div class="where"><b>Твій звіт</b><span>Тест завершено</span></div></div></header>
- <section class="rhero fade">${cd?`<p class="note" style="margin:0">Твій код інтересів</p><div class="code">${cd.split('').map(k=>`<span style="background:${TC[k]};color:${k==='R'?'#1D1B3F':'#fff'}" aria-label="${RN[k]}">${k}</span>`).join('')}</div>`:''}<h2>${cd?cd.split('').map(k=>RN[k]).join(' · '):'Інтереси ще формуються'}</h2><p>${lead}</p>${hexSVG(ri,4,{cls:'hexbig'})}</section>
- <section class="panel next">${chamMap()}<h3>Твій наступний крок</h3><p>${mode==='rank'?'Перевір на практиці два напрями:':'Почни з двох напрямів для проби:'} <b>${CL[sel[0].id].n}</b> і <b>${CL[sel[1].id].n}</b>.</p><p class="lbl">Цього тижня</p><p>${TRY[sel[0].id]}</p><p class="note">Або порівняй програми двох спеціальностей з цих напрямів на Вступ.ОСВІТА.UA: які предмети будуть на 1–2 курсі і що з них тобі цікаво. Повний план — у розділі <a href="#plan">«План»</a>.</p></section>
+ <section class="rhero fade">${IMG(R.explore?'crossroads':'finish','fin')}${cd?`<p class="note" style="margin:0">Твій код інтересів</p><div class="code">${cd.split('').map(k=>`<span style="background:${TC[k]};color:${k==='R'?'#1D1B3F':'#fff'}" aria-label="${RN[k]}">${k}</span>`).join('')}</div>`:''}<h2>${cd?cd.split('').map(k=>RN[k]).join(' · '):'Інтереси ще формуються'}</h2><p>${lead}</p>${hexSVG(ri,4,{cls:'hexbig'})}</section>
+ <section class="panel next">${R.explore?'':IMG('report','nx')}<h3>Твій наступний крок</h3><p>${mode==='rank'?'Перевір на практиці два напрями:':'Почни з двох напрямів для проби:'} <b>${CL[sel[0].id].n}</b> і <b>${CL[sel[1].id].n}</b>.</p><p class="lbl">Цього тижня</p><p>${TRY[sel[0].id]}</p><p class="note">Або порівняй програми двох спеціальностей з цих напрямів на Вступ.ОСВІТА.UA: які предмети будуть на 1–2 курсі і що з них тобі цікаво. Повний план — у розділі <a href="#plan">«План»</a>.</p></section>
  ${flags.map(f=>`<div class="flag">${f}</div>`).join('')}
  <nav class="tabs" aria-label="Розділи звіту"><a href="#me">Портрет</a><a href="#dirs">Напрями</a><a href="#ints">Інтереси</a>${ins.length?'<a href="#ins">Висновки</a>':''}<a href="#vals">Цінності</a><a href="#abl">Сильні сторони</a><a href="#style">Стиль</a><a href="#ready">Готовність</a><a href="#plan">План</a><a href="#share">Поділитися</a></nav>
  <section class="part" id="me"><h2>Твій портрет</h2><div class="panel"><p style="font-size:17px">${intro}</p><p class="lbl">Твої сильні риси</p><div class="supers">${supers.map(s=>`<span>${esc(s)}</span>`).join('')}</div></div>
@@ -754,7 +697,7 @@ function report(){R=score();const {ri,cls,top,bf,ad,df,va,ab}=R;
  <section class="part" id="ready"><h2>Готовність до вибору</h2><div class="two"><div class="panel"><h3>Ставлення до майбутнього</h3>${rows(ad,AN,5,x=>x<3,Object.fromEntries(Object.keys(AN).filter(k=>ad[k]<3).map(k=>[k,ADX[k]])))}</div>
  <div class="panel"><h3>Що заважає</h3>${rows(df,DN,5,x=>x>=3.5,Object.fromEntries(Object.keys(DN).filter(k=>df[k]>=3).map(k=>[k,DDX[k]])))}<p class="note" style="margin-top:12px">Чим вище бал, тим сильніше заважає.</p></div></div></section>
  <section class="part" id="plan"><h2>План на 6–8 тижнів</h2><div class="panel"><ol class="plan">${plan(sel,mode).map(x=>`<li>${x}</li>`).join('')}</ol></div></section>
- <section class="part" id="share"><h2>Поділитися</h2><div class="panel"><p>Надішли короткий підсумок собі в «Збережене», батькам чи вчителю.</p><div class="stack" style="padding-top:6px"><button class="btn" data-act="share">Поділитися результатом</button><button class="btn sec" data-act="copy">Скопіювати текст</button></div><p class="note" id="copied" aria-live="polite" style="margin-top:10px"></p><textarea id="json" readonly hidden aria-label="Підсумок"></textarea></div>
+ <section class="part" id="share"><h2>Поділитися</h2><div class="panel">${IMG('share','shr')}<p>Надішли короткий підсумок собі в «Збережене», батькам чи вчителю.</p><div class="stack" style="padding-top:6px"><button class="btn" data-act="share">Поділитися результатом</button><button class="btn sec" data-act="copy">Скопіювати текст</button></div><p class="note" id="copied" aria-live="polite" style="margin-top:10px"></p><textarea id="json" readonly hidden aria-label="Підсумок"></textarea></div>
  <p class="note" style="margin-top:16px">Тест побудовано на перевірених моделях (інтереси за Голландом, робочі цінності, Велика п’ятірка, кар’єрна адаптивність, труднощі вибору), але пункти написано окремо, і норм для українських учнів поки немає. Тож це орієнтир для пошуку й розмови, а не висновок.</p>
  <div class="stack"><button class="btn sec" data-act="reset">Стерти відповіді й почати спочатку</button></div></section>`;
  return h}

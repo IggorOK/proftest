@@ -642,7 +642,7 @@ function blkScreen(f){const b=BLOCKS[f.bi];const mid=f.bi===2;
  <div class="done" aria-hidden="true">${BLOCKS.slice(1).map((B,j)=>`<i class="${j+1<f.bi?'y':''}"></i>`).join('')}</div></div>
  <div class="stack"><button class="btn" data-act="next">${S[b.g].some(x=>x!==null)?'Продовжити блок':'Почати блок'}</button></div>`}
 function introScreen(){const started=answered()>0;
- return `<div class="hero fade"><h1>Куди вступати?</h1><p class="lead">Тест, який допоможе зрозуміти, які професії тобі пасують і що для цього вивчати.</p><div class="introfig">${hexSVG({R:3,I:2.4,A:3.4,S:2.2,E:2.9,C:2.6},4,{cls:'hexintro',labels:false})}${IMG('start','peek')}</div>
+ return `<div class="hero fade"><h1>Куди вступати?</h1><p class="lead">Тест, який допоможе зрозуміти, які професії тобі пасують і що для цього вивчати.</p><div class="introfig">${hexSVG({R:3,I:2.4,A:3.4,S:2.2,E:2.9,C:2.6},4,{cls:'hexintro',labels:false,r:150})}${IMG('start','peek')}</div>
  <div class="facts"><span class="chip">${TOTALQ} коротких питань</span><span class="chip">30–40 хвилин</span><span class="chip">Докладний звіт</span></div>
  <p>Відповідай чесно — правильних відповідей немає. Можна робити перерви: прогрес зберігається на цьому пристрої, і ти продовжиш з того ж місця.</p></div>
  <div class="stack">${started?`<button class="btn" data-act="resume">Продовжити · ${Math.round(answered()/TOTALQ*100)}%</button><button class="btn sec" data-act="reset">Почати спочатку</button>`:'<button class="btn" data-act="next">Почати</button>'}</div>`}

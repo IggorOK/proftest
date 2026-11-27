@@ -584,7 +584,8 @@ const KEY='proftest-v05';
 const blank=()=>({pos:0,plan:null,region:null,r:Array(60).fill(null),v:Array(18).fill(null),b:Array(24).fill(null),s:Array(17).fill(null),a:Array(12).fill(null),d:Array(14).fill(null)});
 let S=blank();
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.r&&x.r.length===60)S=Object.assign(blank(),x)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW=false;
+const save=()=>{if(VIEW)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const wipe=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
@@ -680,7 +681,7 @@ function report(){R=score();const {ri,cls,top,bf,ad,df,va,ab}=R;
  const intro=(R.explore?'Твої інтереси зараз рівномірні — це означає широкий діапазон можливостей і привід пробувати різне.':types.slice(0,cd.length>1?2:1).map(k=>TYX[k].who).join(' '))+` У роботі ти найбільше цінуєш ${VN[tv[0]].toLowerCase()} та ${VN[tv[1]].toLowerCase()}. Найкраще в тебе виходить: ${ta.map(x=>lc(x.t)).join(', ')}.`;
  const riRows=`<div class="bars">${RI.map(k=>`<div class="row"><span><i class="tdot" style="background:${TC[k]}"></i>${RN[k]}</span><em>${ri[k].toFixed(1)} з 4</em><span class="tr"><b style="width:${clamp(ri[k]/4*100,3,100)}%;background:${TC[k]}"></b></span><p>${(ri[k]>=3?'Справді цікаво: ':ri[k]>=2?'Помірний інтерес: ':'Поки не твоє: ')+RD[k]}.</p></div>`).join('')}</div>`;
  const typeCard=k=>`<div class="panel tcard" style="border-top:4px solid ${TC[k]}"><h3><i class="tdot" style="background:${TC[k]}"></i>${RN[k]} тип · ${ri[k].toFixed(1)} з 4</h3><p>${TYX[k].who}</p><p class="lbl">Сильні сторони</p><ul class="ticks">${TYX[k].str.map(s=>`<li>${s}</li>`).join('')}</ul><p class="lbl">На що зважати</p><p>${TYX[k].watch}</p><p class="lbl">Як розвивати вже зараз</p><ul class="ticks">${TYX[k].dev.map(s=>`<li>${s}</li>`).join('')}</ul></div>`;
- let h=`<header class="bar" style="padding-bottom:0"><div class="barrow"><button class="iconbtn" data-act="back" aria-label="Назад до питань">${ICON.back}</button><div class="where"><b>Твій звіт</b><span>Тест завершено</span></div></div></header>
+ let h=`<header class="bar" style="padding-bottom:0"><div class="barrow">${VIEW?'':`<button class="iconbtn" data-act="back" aria-label="Назад до питань">${ICON.back}</button>`}<div class="where"><b>${VIEW?'Звіт, яким поділилися':'Твій звіт'}</b><span>${VIEW?'Тест «Куди вступати?»':'Тест завершено'}</span></div></div></header>${VIEW?'<div class="flag">Це звіт людини, яка пройшла тест і поділилася результатом. Звертання «ти» в ньому — до неї.</div>':''}
  <section class="rhero fade">${IMG(R.explore?'crossroads':'finish','fin')}${cd?`<p class="note" style="margin:0">Твій код інтересів</p><div class="code">${cd.split('').map(k=>`<span style="background:${TC[k]};color:${k==='R'?'#1D1B3F':'#fff'}" aria-label="${RN[k]}">${k}</span>`).join('')}</div>`:''}<h2>${cd?cd.split('').map(k=>RN[k]).join(' · '):'Інтереси ще формуються'}</h2><p>${lead}</p>${hexSVG(ri,4,{cls:'hexbig'})}</section>
  <section class="panel next">${R.explore?'':IMG('report','nx')}<h3>Твій наступний крок</h3><p>${mode==='rank'?'Перевір на практиці два напрями:':'Почни з двох напрямів для проби:'} <b>${CL[sel[0].id].n}</b> і <b>${CL[sel[1].id].n}</b>.</p><p class="lbl">Цього тижня</p><p>${TRY[sel[0].id]}</p><p class="note">Або порівняй програми двох спеціальностей з цих напрямів на Вступ.ОСВІТА.UA: які предмети будуть на 1–2 курсі і що з них тобі цікаво. Повний план — у розділі <a href="#plan">«План»</a>.</p></section>
  ${flags.map(f=>`<div class="flag">${f}</div>`).join('')}
@@ -702,9 +703,9 @@ function report(){R=score();const {ri,cls,top,bf,ad,df,va,ab}=R;
  <section class="part" id="ready"><h2>Готовність до вибору</h2><div class="two"><div class="panel"><h3>Ставлення до майбутнього</h3>${rows(ad,AN,5,x=>x<3,Object.fromEntries(Object.keys(AN).filter(k=>ad[k]<3).map(k=>[k,ADX[k]])))}</div>
  <div class="panel"><h3>Що заважає</h3>${rows(df,DN,5,x=>x>=3.5,Object.fromEntries(Object.keys(DN).filter(k=>df[k]>=3).map(k=>[k,DDX[k]])))}<p class="note" style="margin-top:12px">Чим вище бал, тим сильніше заважає.</p></div></div></section>
  <section class="part" id="plan"><h2>План на 6–8 тижнів</h2><div class="panel"><ol class="plan">${plan(sel,mode).map(x=>`<li>${x}</li>`).join('')}</ol></div></section>
- <section class="part" id="share"><h2>Поділитися</h2><div class="panel">${IMG('share','shr')}<p>Надішли короткий підсумок собі в «Збережене», батькам чи вчителю.</p><div class="stack" style="padding-top:6px"><button class="btn" data-act="share">Поділитися результатом</button><button class="btn sec" data-act="copy">Скопіювати текст</button></div><p class="note" id="copied" aria-live="polite" style="margin-top:10px"></p><textarea id="json" readonly hidden aria-label="Підсумок"></textarea></div>
+ <section class="part" id="share"><h2>Поділитися</h2><div class="panel">${IMG('share','shr')}${VIEW?'<p>Це звіт, яким із тобою поділилися. Щоб дізнатися про себе, пройди тест сам(-а).</p><div class="stack" style="padding-top:6px"><button class="btn" data-act="own">Пройти тест самому</button><button class="btn sec" data-act="copy">Скопіювати весь текст</button></div>':`<p>Надішли повний звіт собі в «Збережене», батькам чи вчителю. Посилання відкриває весь звіт так, як ти бачиш його зараз.</p><div class="stack" style="padding-top:6px"><button class="btn" data-act="share">Поділитися повним звітом</button><button class="btn sec" data-act="copy">Скопіювати весь текст</button></div><p class="note" style="margin-top:10px">Звіт побачить кожен, у кого є посилання, тож надсилай його тим, кому довіряєш.</p>`}<p class="note" id="copied" aria-live="polite" style="margin-top:10px"></p><textarea id="json" readonly hidden aria-label="Підсумок"></textarea></div>
  <p class="note" style="margin-top:16px">Тест побудовано на перевірених моделях (інтереси за Голландом, робочі цінності, Велика п’ятірка, кар’єрна адаптивність, труднощі вибору), але пункти написано окремо, і норм для українських учнів поки немає. Тож це орієнтир для пошуку й розмови, а не висновок.</p>
- <div class="stack"><button class="btn sec" data-act="reset">Стерти відповіді й почати спочатку</button></div></section>`;
+ ${VIEW?'':'<div class="stack"><button class="btn sec" data-act="reset">Стерти відповіді й почати спочатку</button></div>'}</section>`;
  return h}
 
 function drawMap(){const el=document.getElementById('map');if(!el)return;const draw=()=>{const W=el.clientWidth,H=el.clientHeight,cx=W/2,cy=H/2,rx=W/2-26,ry=H/2-26,k=1.4;
@@ -723,7 +724,7 @@ function render(){const f=FLOW[S.pos];let h;
  if(f.t==='intro')h=introScreen();else if(f.t==='blk')h=blkScreen(f);else if(f.t==='q')h=qScreen(f);else h=report();
  app.innerHTML=h;if(f.t==='rep')drawMap();
  const t=app.querySelector('.qwrap h2,.blk h2,.hero h1,.rhero h2');if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
- if(inTg){try{S.pos>0?tg.BackButton.show():tg.BackButton.hide();(S.pos>0&&S.pos<REP)?tg.enableClosingConfirmation():tg.disableClosingConfirmation()}catch(e){}}}
+ if(inTg){try{(S.pos>0&&!VIEW)?tg.BackButton.show():tg.BackButton.hide();(S.pos>0&&S.pos<REP)?tg.enableClosingConfirmation():tg.disableClosingConfirmation()}catch(e){}}}
 function go(p){clearTimeout(advTimer);S.pos=clamp(p,0,REP);
  if(S.pos===REP){const m=firstMissing();if(m>=0){S.pos=m;live('Залишились питання без відповіді')}else haptic('ok')}
  save();render();window.scrollTo(0,0)}
@@ -739,12 +740,23 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else if(act==='region'){const s=document.getElementById('regsel');S.region=s.value;save();haptic();go(S.pos+1)}
  else if(act==='resume'){const m=firstMissing();go(m>=0?m:REP)}
  else if(act==='reset'){if(b.dataset.sure){wipe();S=blank();save();render();window.scrollTo(0,0);live('Відповіді стерто')}else{b.dataset.sure='1';b.textContent='Точно стерти всі відповіді? Натисни ще раз'}}
- else if(act==='share'){const txt=summary();const url=location.href.split('#')[0];
+ else if(act==='share'){const url=shareUrl();const txt='Мій повний звіт тесту «Куди вступати?»'+(R&&!R.explore?' — код інтересів '+codeOf():'');
   if(inTg){try{tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}`);return}catch(err){}}
-  if(navigator.share){navigator.share({title:'Мій результат профтесту',text:txt}).catch(()=>{});return}
-  copyTxt(txt)}
- else if(act==='copy')copyTxt(summary())});
+  if(navigator.share){navigator.share({title:'Мій звіт «Куди вступати?»',text:txt,url}).catch(()=>{});return}
+  copyTxt(txt+'\n'+url)}
+ else if(act==='copy')copyTxt(fullText())
+ else if(act==='own'){location.href=baseUrl()}});
 app.addEventListener('click',e=>{const a=e.target.closest('.tabs a');if(a){e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){const d=t.closest('details');t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}});
+function baseUrl(){return location.origin+location.pathname}
+/* Посилання зі звітом: усі відповіді (0–5) пакуються попарно в символи base36 */
+function encodeRes(){const reg=Math.max(0,REG.findIndex(r=>r[0]===(S.region||'0')));const d=[S.plan,Math.floor(reg/6),reg%6,...S.r,...S.v.map(x=>x-1),...S.b.map(x=>x-1),...S.s.map(x=>x-1),...S.a.map(x=>x-1),...S.d.map(x=>x-1)];if(d.length%2)d.push(0);let o='1';for(let i=0;i<d.length;i+=2)o+=(d[i]*6+d[i+1]).toString(36);return o}
+function decodeRes(str){if(!/^1[0-9a-z]+$/.test(str))return null;const d=[];for(const c of str.slice(1)){const n=parseInt(c,36);d.push(Math.floor(n/6),n%6)}
+ const need=3+60+18+24+17+12+14;if(d.length<need||d.some(x=>x>5))return null;let k=0;const take=(n,add)=>d.slice(k,k+=n).map(x=>x+add);
+ const x=blank();x.plan=d[k++];const ri=d[k++]*6+d[k++];x.region=(REG[ri]||REG[0])[0];x.r=take(60,0);x.v=take(18,1);x.b=take(24,1);x.s=take(17,1);x.a=take(12,1);x.d=take(14,1);x.pos=REP;
+ if(x.plan>4||x.r.some(v=>v>4)||[x.v,x.b,x.s,x.a,x.d].some(a=>a.some(v=>v>5)))return null;return x}
+function shareUrl(){return baseUrl()+'?res='+encodeRes()}
+function fullText(){const box=app.cloneNode(true);box.querySelectorAll('button,nav,svg,img,textarea,header,.fig,#share').forEach(e=>e.remove());box.querySelectorAll('details').forEach(e=>e.open=true);box.querySelectorAll('summary').forEach(e=>e.remove());
+ box.style.cssText='position:absolute;left:-9999px;top:0;width:600px';document.body.appendChild(box);const t=box.innerText.replace(/\n{3,}/g,'\n\n').trim();box.remove();return 'Звіт тесту «Куди вступати?»\n\n'+t+(VIEW?'':'\n\nПовний звіт з графіками: '+shareUrl())}
 function copyTxt(txt){const ta=document.getElementById('json');ta.value=txt;const done=document.getElementById('copied');const manual=()=>{ta.hidden=false;ta.select();done.textContent='Виділи текст і скопіюй вручну'};
  try{navigator.clipboard.writeText(txt).then(()=>{done.textContent='Скопійовано'},manual)}catch(err){manual()}}
 document.addEventListener('keydown',e=>{const f=FLOW[S.pos];if(e.target.tagName==='TEXTAREA')return;
@@ -752,9 +764,10 @@ document.addEventListener('keydown',e=>{const f=FLOW[S.pos];if(e.target.tagName=
  else if(e.key==='ArrowLeft'&&S.pos>0&&f.t!=='rep')go(S.pos-1)});
 let tx=null;app.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 app.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;const f=FLOW[S.pos];if(f.t==='q'&&dx>90)go(S.pos-1)},{passive:true});
-if(inTg){tg.ready();tg.expand();applyScheme();tg.onEvent('themeChanged',applyScheme);tg.BackButton.onClick(()=>{if(S.pos>0)go(S.pos-1)});
+if(inTg){tg.ready();tg.expand();applyScheme();tg.onEvent('themeChanged',applyScheme);tg.BackButton.onClick(()=>{if(S.pos>0&&!VIEW)go(S.pos-1)});
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){e.preventDefault();tg.openLink(a.href)}})}
-if(!FLOW[S.pos]||(S.pos===REP&&firstMissing()>=0))S.pos=0;
+{const q=new URLSearchParams(location.search).get('res')||(inTg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'';const v=q?decodeRes(q):null;if(v){VIEW=true;S=v}}
+if(!VIEW&&(!FLOW[S.pos]||(S.pos===REP&&firstMissing()>=0)))S.pos=0;
 render();
 
 }

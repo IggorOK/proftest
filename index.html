@@ -161,6 +161,10 @@ textarea{width:100%;min-height:120px;font:15px Manrope;border:1px solid var(--li
 .hexintro{display:block;width:66%;height:auto;margin-left:4%}
 .peek{position:absolute;right:-2%;bottom:6%;width:46%}
 .brk{width:min(260px,66vw);margin-bottom:6px}
+.stk{width:min(230px,60vw);margin:0 auto 14px}
+.stkrow{display:flex;align-items:center;gap:12px;margin-top:18px}
+.stkrow .sm{width:84px;margin:0}
+.stkrow h2{margin:0}
 .fin{width:min(300px,76vw);margin:-6px auto 4px}
 .next{border:2px solid var(--acc);margin-bottom:14px}
 .nx{width:min(220px,60vw);margin:0 auto 6px}
@@ -636,8 +640,9 @@ function qScreen(f){const b=BLOCKS[f.bi],cur=val(f.bi,f.i);
  if(f.bi===0)return `${topBar(f)}<div class="qwrap fade"><div class="qtext"><h2 id="qh">Що плануєш після школи?</h2><p class="hint">Це допоможе підібрати поради щодо вступу.</p></div><div class="answers" role="radiogroup" aria-labelledby="qh">${PLANS.map((l,j)=>`<button class="ans" role="radio" aria-checked="${cur===j}" data-v="${j}"><span class="dot"></span>${l}<kbd>${j+1}</kbd></button>`).join('')}</div>${foot(f,cur)}</div>`;
  return `${topBar(f)}<div class="qwrap fade"><div class="qtext"><p class="hint">${b.hint}</p><h2 id="qh">${b.text(f.i)}</h2></div><div class="answers scale5" role="radiogroup" aria-labelledby="qh">${b.labels.map((l,j)=>{const v=j+b.base;return `<button class="ans" role="radio" aria-checked="${cur===v}" data-v="${v}"><span class="dot"></span>${l}<span class="lvl" aria-hidden="true">${[0,1,2,3,4].map(x=>`<i class="${x<=j?'f':''}"></i>`).join('')}</span></button>`}).join('')}</div>${foot(f,cur)}</div>`}
 function foot(f,cur){return `<div class="foot"><button class="link" data-act="back">Назад</button>${cur!==null&&cur!==undefined?'<button class="link" data-act="next" style="color:var(--acc);font-weight:700">Далі</button>':'<span class="note">Обери відповідь</span>'}</div>`}
+const STK={2:'values',3:'style',4:'strengths',5:'future',6:'obstacles'};
 function blkScreen(f){const b=BLOCKS[f.bi];const mid=f.bi===2;
- return `${topBar({bi:f.bi,t:'blk'})}<div class="blk fade"><p class="num">Блок ${f.bi} з 6 · ${b.len} питань · близько ${b.min} хв</p>${mid?IMG('break','brk')+'<h1>Найдовший блок позаду</h1><p>Відповіді збережено. Можна відпочити й повернутися пізніше — тест продовжиться з цього місця.</p>':''}<h2>${b.n}</h2><p>${b.d}</p>
+ return `${topBar({bi:f.bi,t:'blk'})}<div class="blk fade">${STK[f.bi]&&!mid?IMG(STK[f.bi],'stk'):''}<p class="num">Блок ${f.bi} з 6 · ${b.len} питань · близько ${b.min} хв</p>${mid?IMG('break','brk')+'<h1>Найдовший блок позаду</h1><p>Відповіді збережено. Можна відпочити й повернутися пізніше — тест продовжиться з цього місця.</p>':''}${mid?`<div class="stkrow">${IMG('values','stk sm')}<h2>${b.n}</h2></div>`:`<h2>${b.n}</h2>`}<p>${b.d}</p>
  ${mid?'<p class="lbl" style="margin-top:18px">Твій перший зріз інтересів</p>'+hexSVG(riNow(),4,{cls:'hexbig'})+'<p class="note" style="text-align:center;margin:0 auto">Повний розбір буде у звіті.</p>':''}
  <div class="done" aria-hidden="true">${BLOCKS.slice(1).map((B,j)=>`<i class="${j+1<f.bi?'y':''}"></i>`).join('')}</div></div>
  <div class="stack"><button class="btn" data-act="next">${S[b.g].some(x=>x!==null)?'Продовжити блок':'Почати блок'}</button></div>`}
